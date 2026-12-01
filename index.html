@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide d’apprentissage du piano — Waulney Saintilien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-music"></i></span>
+        <div class="brand-text">
+          <strong>Waulney Saintilien</strong>
+          <small data-i18n="brandSubtitle">Édition Musicale</small>
+        </div>
+      </div>
+      <button class="close-sidebar-btn" id="closeSidebar" aria-label="Fermer le menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#accueil" class="nav-link active"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">Accueil & Aperçu 3D</span></a>
+      <a href="#publication" class="nav-link"><i class="fa-solid fa-book-open"></i> <span data-i18n="navPub">Infos & Aperçu PDF</span></a>
+      <a href="#commander" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> <span data-i18n="navOrder">Tarifs & Paiement</span></a>
+      <a href="#auteur" class="nav-link"><i class="fa-solid fa-user-tie"></i> <span data-i18n="navAuthor">À propos de l’auteur</span></a>
+      <a href="#projets" class="nav-link"><i class="fa-solid fa-landmark"></i> <span data-i18n="navProjects">Projets futurs (Haïti)</span></a>
+      <a href="#dons" class="nav-link"><i class="fa-solid fa-hand-holding-heart"></i> <span data-i18n="navDonate">Faire un don</span></a>
+      <a href="#evenements" class="nav-link"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="navEvents">Événements</span></a>
+      <a href="#contact" class="nav-link"><i class="fa-solid fa-address-book"></i> <span data-i18n="navContact">Contact</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-controls">
+        <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+          <button class="lang-btn active" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Basculer le mode nuit">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span data-i18n="themeLabel">Mode Nuit</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="mobile-menu-btn" id="openSidebar" aria-label="Ouvrir le menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="header-edition-badge">
+        <i class="fa-solid fa-certificate"></i>
+        <span data-i18n="headerBadge">Édition revue et corrigée — Décembre 2026</span>
+      </div>
+      <div class="header-quick-actions">
+        <a href="#commander" class="btn btn-sm btn-primary" data-i18n="headerCta">Commander le livre</a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-section">
+      <div class="hero-bg" style="background-image: url('images/hero-pianist.jpg');"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge" data-i18n="heroFormat">Format 8.5 × 11 pouces • Clé USB Audio disponible</span>
+          <h1 data-i18n="heroTitle">Guide d’apprentissage du piano</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Pour débutants et intermédiaires — Une méthode claire, progressive et pratique conçue pour maîtriser le piano à votre rythme.</p>
+          <p class="hero-author"><span data-i18n="byAuthor">Par</span> <strong>Waulney Saintilien</strong></p>
+
+          <div class="timeline-pills">
+            <div class="t-pill"><strong data-i18n="tFirstLabel">1re apparition :</strong> <span>2018</span></div>
+            <div class="t-pill"><strong data-i18n="tPubLabel">Publication :</strong> <span data-i18n="tPubDate">Septembre 2024</span></div>
+            <div class="t-pill highlight"><strong data-i18n="tRevLabel">Édition revue & corrigée :</strong> <span data-i18n="tRevDate">Décembre 2026</span></div>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#commander" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-bag-shopping"></i> <span data-i18n="btnOrderNow">Commander maintenant</span>
+            </a>
+            <button class="btn btn-outline-light btn-lg" id="openPdfPreviewBtn">
+              <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnPreviewPdf">Aperçu PDF gratuit</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mockup-frame">
+            <img src="images/book-mockup-3d.jpg" alt="Mockup 3D vue aérienne du Guide d'apprentissage du piano" class="mockup-img" />
+            <div class="mockup-caption">
+              <i class="fa-solid fa-cube"></i> <span data-i18n="mockupCaption">Édition 8.5 × 11 po — Vue aérienne</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publication Info & PDF Preview -->
+    <section id="publication" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="pubTag">L'Ouvrage</span>
+          <h2 data-i18n="pubTitle">Informations sur la publication</h2>
+        </div>
+
+        <div class="pub-grid">
+          <div class="pub-cover-card">
+            <img src="Cover book simple.jpg" alt="Couverture Guide d'apprentissage du piano" class="book-cover-img" />
+            <div class="edition-specs">
+              <div><i class="fa-solid fa-ruler-combined"></i> <span>8.5 × 11 po</span></div>
+              <div><i class="fa-solid fa-usb"></i> <span data-i18n="specUsb">Clé USB sur commande</span></div>
+              <div><i class="fa-solid fa-print"></i> <span data-i18n="specPrint">Imprimé sur commande</span></div>
+            </div>
+          </div>
+
+          <div class="pub-details">
+            <ul class="key-points-list">
+              <li>
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                  <strong data-i18n="kp1Title">Approche pédagogique progressive :</strong>
+                  <span data-i18n="kp1Text">Conçu pour les pianistes débutants et intermédiaires afin de développer conjointement technique, solfège et pratique musicale.</span>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-music"></i>
+                <div>
+                  <strong data-i18n="kp2Title">Contenu riche et structuré :</strong>
+                  <span data-i18n="kp2Text">Inclut des exercices ciblés, des pièces musicales complètes et des conseils pratiques pour progresser en autonomie.</span>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-headphones"></i>
+                <div>
+                  <strong data-i18n="kp3Title">Supports flexibles :</strong>
+                  <span data-i18n="kp3Text">Disponible en format numérique PDF, en version imprimée en dur sur commande, et avec accompagnement audio via Clé USB sur commande.</span>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <strong data-i18n="kp4Title">Droits d’auteur protégés :</strong>
+                  <span data-i18n="kp4Text">Tous droits réservés dans tous les pays. Toute reproduction, distribution ou utilisation non autorisée est strictement interdite et passible de poursuites légales.</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Embedded PDF Preview Box -->
+            <div class="pdf-preview-box">
+              <div class="pdf-box-header">
+                <div>
+                  <h3><i class="fa-solid fa-file-pdf"></i> <span data-i18n="pdfBoxTitle">Extrait PDF — Premières et dernières pages</span></h3>
+                  <p data-i18n="pdfBoxSub">Consultez gratuitement l’introduction, le sommaire et la conclusion de l’édition revue (Décembre 2026).</p>
+                </div>
+                <button class="btn btn-primary" id="openPdfModalBtn2">
+                  <i class="fa-solid fa-expand"></i> <span data-i18n="pdfOpenBtn">Lire l’extrait PDF</span>
+                </button>
+              </div>
+              <div class="pdf-pages-strip">
+                <div class="pdf-thumb" data-page="0">
+                  <span class="page-badge" data-i18n="page1Label">Page 1 • Couverture</span>
+                  <strong data-i18n="page1Title">Guide d’apprentissage du piano</strong>
+                  <small>Waulney Saintilien (2018 – Déc. 2026)</small>
+                </div>
+                <div class="pdf-thumb" data-page="1">
+                  <span class="page-badge" data-i18n="page2Label">Page 2 • Avant-propos</span>
+                  <strong data-i18n="page2Title">Objectifs & Méthodologie</strong>
+                  <small data-i18n="page2Sub">Posture, lecture de notes et rythme</small>
+                </div>
+                <div class="pdf-thumb" data-page="2">
+                  <span class="page-badge" data-i18n="page3Label">Avant-dernière page</span>
+                  <strong data-i18n="page3Title">Répertoire d’application</strong>
+                  <small data-i18n="page3Sub">Pièces progressives & accompagnement USB</small>
+                </div>
+                <div class="pdf-thumb" data-page="3">
+                  <span class="page-badge" data-i18n="page4Label">Dernière page</span>
+                  <strong data-i18n="page4Title">Copyright & Mentions légales</strong>
+                  <small data-i18n="page4Sub">Tous droits réservés — Waulney Saintilien</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Payment Section -->
+    <section id="commander" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="orderTag">Acquisition</span>
+          <h2 data-i18n="orderTitle">Tarifs & Modes de paiement</h2>
+          <p data-i18n="orderIntro">Choisissez votre format puis effectuez le transfert via MonCash, NatCash ou Zelle.</p>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <h3 data-i18n="pdfFormatTitle">Format Numérique (PDF)</h3>
+            <div class="price-amount">
+              <span class="gourdes">250 Gourdes</span>
+              <span class="approx">≈ $2 USD</span>
+            </div>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="pdfFeat1">Livraison rapide par Email ou WhatsApp</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="pdfFeat2">Format haute définition (8.5 × 11 po)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="pdfFeat3">Édition revue & corrigée Décembre 2026</span></li>
+            </ul>
+            <button class="btn btn-outline-primary select-format-btn" data-format="Format PDF (250 HTG / ≈ $2 USD)" data-i18n="selectBtn">Sélectionner ce format</button>
+          </div>
+
+          <div class="price-card featured">
+            <div class="featured-ribbon" data-i18n="popularBadge">Édition Complète</div>
+            <div class="price-icon"><i class="fa-solid fa-book"></i></div>
+            <h3 data-i18n="printFormatTitle">Format Imprimé en Dur</h3>
+            <div class="price-amount">
+              <span class="gourdes">1 250 Gourdes</span>
+              <span class="approx">≈ $10 USD</span>
+            </div>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="printFeat1">Version imprimée en dur sur commande</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="printFeat2">Option version audio via Clé USB sur commande</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="printFeat3">Impression grand format 8.5 × 11 pouces</span></li>
+            </ul>
+            <button class="btn btn-primary select-format-btn" data-format="Format Imprimé en dur (1250 HTG / ≈ $10 USD)" data-i18n="selectBtn">Sélectionner ce format</button>
+          </div>
+        </div>
+
+        <!-- Payment Methods (MonCash, NatCash, Zelle) -->
+        <div class="payment-methods-wrapper" id="paiement-comptes">
+          <h3 class="subsection-title" data-i18n="payMethodsTitle">Comptes de paiement officiels</h3>
+          <p class="subsection-note" data-i18n="payMethodsNote">Cliquez sur un mode de paiement pour afficher les coordonnées et copier le numéro en un clic.</p>
+
+          <div class="payment-tabs">
+            <button class="pay-tab active" data-target="moncash-panel">
+              <i class="fa-solid fa-mobile-screen-button"></i> MonCash
+            </button>
+            <button class="pay-tab" data-target="natcash-panel">
+              <i class="fa-solid fa-wallet"></i> NatCash
+            </button>
+            <button class="pay-tab" data-target="zelle-panel">
+              <i class="fa-solid fa-dollar-sign"></i> Zelle
+            </button>
+          </div>
+
+          <div class="payment-panels">
+            <!-- MonCash -->
+            <div class="pay-panel active" id="moncash-panel">
+              <div class="pay-card-header moncash-accent">
+                <h4>MonCash (Haïti)</h4>
+                <span class="badge-manual" data-i18n="transferDirect">Transfert direct</span>
+              </div>
+              <div class="pay-details-row">
+                <div>
+                  <small data-i18n="accountNameLabel">Nom du compte :</small>
+                  <strong>Waulney Saintilien</strong>
+                </div>
+                <div>
+                  <small data-i18n="accountNumLabel">Numéro MonCash :</small>
+                  <strong id="moncashNum">+509 34 13 7165</strong>
+                </div>
+                <button class="btn btn-sm btn-copy" data-copy="+509 34 13 7165">
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="copyBtn">Copier</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- NatCash -->
+            <div class="pay-panel" id="natcash-panel">
+              <div class="pay-card-header natcash-accent">
+                <h4>NatCash (Haïti)</h4>
+                <span class="badge-manual" data-i18n="transferDirect">Transfert direct</span>
+              </div>
+              <div class="pay-details-row">
+                <div>
+                  <small data-i18n="accountNameLabel">Nom du bénéficiaire :</small>
+                  <strong>Waulney Saintilien</strong>
+                </div>
+                <div>
+                  <small data-i18n="accountNumLabel">Numéro NatCash :</small>
+                  <strong id="natcashNum">+509 32 10 8221</strong>
+                </div>
+                <button class="btn btn-sm btn-copy" data-copy="+509 32 10 8221">
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="copyBtn">Copier</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zelle -->
+            <div class="pay-panel" id="zelle-panel">
+              <div class="pay-card-header zelle-accent">
+                <h4>Zelle (USA / International)</h4>
+                <span class="badge-manual" data-i18n="transferDirect">Transfert direct</span>
+              </div>
+              <div class="pay-details-row">
+                <div>
+                  <small data-i18n="accountNameLabel">Nom Zelle :</small>
+                  <strong>Gladese Saintilvert</strong>
+                </div>
+                <div>
+                  <small data-i18n="accountNumLabel">Numéro Zelle :</small>
+                  <strong id="zelleNum">+1 (954) 648-0938</strong>
+                </div>
+                <button class="btn btn-sm btn-copy" data-copy="+1 (954) 648-0938">
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="copyBtn">Copier</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmation Notice Box -->
+          <div class="confirmation-alert">
+            <div class="alert-icon"><i class="fa-solid fa-camera"></i></div>
+            <div class="alert-body">
+              <h4 data-i18n="confirmTitle">Confirmation obligatoire de votre commande</h4>
+              <p data-i18n="confirmMsg">
+                Après votre paiement via MonCash, NatCash ou Zelle, veuillez impérativement envoyer une <strong>photo du reçu ou une capture d’écran de la transaction</strong> accompagnée de la <strong>description de votre choix</strong> (Format PDF, Imprimé en dur, ou Clé USB audio) afin de valider et recevoir votre commande.
+              </p>
+              <div class="confirm-actions">
+                <a id="whatsappOrderLink" href="https://wa.me/50934137165?text=Bonjour%20Waulney%20Saintilien%2C%20je%20vous%20envoie%20la%20capture%20d%E2%80%99%C3%A9cran%20de%20mon%20paiement%20pour%20confirmer%20ma%20commande%20du%20Guide%20d%E2%80%99apprentissage%20du%20piano." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                  <i class="fa-brands fa-whatsapp"></i> <span data-i18n="sendWhatsappBtn">Envoyer la capture sur WhatsApp</span>
+                </a>
+                <a id="emailOrderLink" href="mailto:waulneysaintilien@gmail.com?subject=Confirmation%20de%20commande%20-%20Guide%20d'apprentissage%20du%20piano&body=Bonjour%20Waulney%20Saintilien%2C%0A%0AVeuillez%20trouver%20ci-joint%20la%20capture%20d'écran%20de%20mon%20paiement.%0AChoix%20de%20commande%20%3A%20" class="btn btn-outline-primary">
+                  <i class="fa-solid fa-envelope"></i> <span data-i18n="sendEmailBtn">Envoyer par Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Author -->
+    <section id="auteur" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="authorTag">Parcours & Expertise</span>
+          <h2 data-i18n="authorTitle">À propos de l’auteur</h2>
+        </div>
+
+        <div class="author-card">
+          <div class="author-photo-wrap">
+            <div class="author-circle-frame">
+              <img src="WhatsApp Image 2026-10-29 at 17.09.39 Waulney.jpg" alt="Waulney Saintilien" class="author-photo" />
+            </div>
+            <h3>Waulney Saintilien</h3>
+            <span class="author-role" data-i18n="authorRole">Pianiste, Multi-instrumentiste & Auteur</span>
+          </div>
+
+          <div class="author-bio">
+            <p data-i18n="authorBio1">
+              Initié très tôt aux cours de piano, <strong>Waulney Saintilien</strong> a transformé ses bases d’enfance en une véritable maîtrise autodidacte, enrichie par une formation rigoureuse en <strong>solfège et piano performance à l’Académie de Musique de Montréal</strong>.
+            </p>
+            <p data-i18n="authorBio2">
+              Animé par une passion profonde pour la pédagogie musicale, il a étendu cette méthode d’apprentissage à de nombreux autres instruments. Ce guide soigneusement structuré est le fruit de son expérience personnelle : une feuille de route claire et éprouvée conçue pour permettre à chaque élève de réussir là où il a lui-même tracé son chemin.
+            </p>
+            <div class="author-highlights">
+              <span><i class="fa-solid fa-award"></i> <span data-i18n="authBadge1">Académie de Musique de Montréal</span></span>
+              <span><i class="fa-solid fa-guitar"></i> <span data-i18n="authBadge2">Multi-instrumentiste</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Projects in Haiti -->
+    <section id="projets" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="projTag">Vision & Engagement</span>
+          <h2 data-i18n="projTitle">Projets futurs pour Haïti</h2>
+          <p data-i18n="projSub">Chaque acquisition du livre et chaque don contribuent au développement d’infrastructures musicales durables en Haïti.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="images/projet-academie.jpg" alt="Académie de musique en Haïti" />
+            </div>
+            <div class="project-body">
+              <span class="project-num">01</span>
+              <h3 data-i18n="proj1Title">Académie de musique</h3>
+              <p data-i18n="proj1Desc">Création d’un établissement d’enseignement musical structuré offrant des formations en solfège, piano et pratique instrumentale pour la jeunesse haïtienne.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="images/projet-instruments.jpg" alt="Vente et réparation d'instruments" />
+            </div>
+            <div class="project-body">
+              <span class="project-num">02</span>
+              <h3 data-i18n="proj2Title">Vente et réparation d’instruments</h3>
+              <p data-i18n="proj2Desc">Mise en place d’un centre spécialisé dans la distribution d’instruments de qualité ainsi qu’un atelier professionnel d’accordage, d’entretien et de lutherie.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="images/projet-salle-concert.jpg" alt="Salle de concert moderne" />
+            </div>
+            <div class="project-body">
+              <span class="project-num">03</span>
+              <h3 data-i18n="proj3Title">Salle de concert moderne</h3>
+              <p data-i18n="proj3Desc">Construction d’un auditorium moderne respectant les normes acoustiques et scéniques internationales pour accueillir récitals, orchestres et événements culturels.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donations Section -->
+    <section id="dons" class="section">
+      <div class="container">
+        <div class="donation-banner">
+          <div class="donation-content">
+            <span class="pill-badge" data-i18n="donateTag">Soutenir la culture musicale</span>
+            <h2 data-i18n="donateTitle">Faire un don pour soutenir ces projets</h2>
+            <p data-i18n="donateDesc">
+              Votre générosité accélère la création de l’Académie de musique, de l’atelier d’instruments et de la salle de concert en Haïti. Contribuez librement à partir de <strong>$10 USD</strong> jusqu’au montant de votre choix.
+            </p>
+            <div class="donation-presets">
+              <button class="donate-chip active" data-amount="10">$10</button>
+              <button class="donate-chip" data-amount="25">$25</button>
+              <button class="donate-chip" data-amount="50">$50</button>
+              <button class="donate-chip" data-amount="100">$100</button>
+              <div class="custom-donate-input">
+                <span>$</span>
+                <input type="number" id="customDonationInput" min="10" placeholder="X (≥ 10)" aria-label="Montant personnalisé en USD" />
+              </div>
+            </div>
+            <a href="#paiement-comptes" class="btn btn-primary btn-lg" id="donateProceedBtn">
+              <i class="fa-solid fa-heart"></i> <span data-i18n="donateBtn">Continuer vers MonCash, NatCash & Zelle</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="evenements" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="eventsTag">Agenda</span>
+          <h2 data-i18n="eventsTitle">Événements à venir</h2>
+        </div>
+
+        <div class="empty-events-card">
+          <div class="empty-icon"><i class="fa-regular fa-calendar-xmark"></i></div>
+          <h3 data-i18n="eventsEmptyTitle">Rien à afficher pour ce moment</h3>
+          <p data-i18n="eventsEmptyDesc">Les événements à venir s’afficheront ici.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section & Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="brand footer-brand">
+              <span class="brand-icon"><i class="fa-solid fa-music"></i></span>
+              <div>
+                <strong>Waulney Saintilien</strong>
+                <small data-i18n="footerTagline">Guide d’apprentissage du piano</small>
+              </div>
+            </div>
+            <p class="footer-about" data-i18n="footerDesc">
+              Ouvrage pédagogique de référence (8.5 × 11 po) pour débutants et intermédiaires. Édition revue et corrigée — Décembre 2026.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footerContactTitle">Contact direct de l’auteur</h4>
+            <ul class="contact-list">
+              <li>
+                <div class="contact-item-info">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <a href="https://wa.me/50934137165" target="_blank" rel="noopener">+509 34 13 7165 (WhatsApp)</a>
+                </div>
+                <button class="btn-icon-copy" data-copy="+509 34 13 7165" title="Copier le numéro WhatsApp">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </li>
+              <li>
+                <div class="contact-item-info">
+                  <i class="fa-solid fa-envelope"></i>
+                  <a href="mailto:waulneysaintilien@gmail.com">waulneysaintilien@gmail.com</a>
+                </div>
+                <button class="btn-icon-copy" data-copy="waulneysaintilien@gmail.com" title="Copier l'email">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footerPayTitle">Comptes de transfert</h4>
+            <ul class="contact-list">
+              <li>
+                <div class="contact-item-info">
+                  <i class="fa-solid fa-mobile-screen"></i>
+                  <span>MonCash : +509 34 13 7165</span>
+                </div>
+                <button class="btn-icon-copy" data-copy="+509 34 13 7165" title="Copier MonCash">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </li>
+              <li>
+                <div class="contact-item-info">
+                  <i class="fa-solid fa-wallet"></i>
+                  <span>NatCash : +509 32 10 8221</span>
+                </div>
+                <button class="btn-icon-copy" data-copy="+509 32 10 8221" title="Copier NatCash">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </li>
+              <li>
+                <div class="contact-item-info">
+                  <i class="fa-solid fa-dollar-sign"></i>
+                  <span>Zelle : +1 (954) 648-0938 (Gladese Saintilvert)</span>
+                </div>
+                <button class="btn-icon-copy" data-copy="+1 (954) 648-0938" title="Copier Zelle">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2018 – 2026 <strong>Waulney Saintilien</strong>. <span data-i18n="footerRights">Tous droits réservés dans tous les pays.</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-pdf"></i> <span data-i18n="modalTitle">Aperçu PDF — Premières et dernières pages</span></h3>
+        <button class="modal-close" id="closePdfModal" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-viewer-sheet" id="pdfViewerSheet">
+          <!-- Dynamically populated by script.js -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" id="prevPdfPage"><i class="fa-solid fa-chevron-left"></i> <span data-i18n="prevPage">Page précédente</span></button>
+        <span class="page-indicator" id="pdfPageIndicator">1 / 4</span>
+        <button class="btn btn-primary" id="nextPdfPage"><span data-i18n="nextPage">Page suivante</span> <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="copyToast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i> <span id="toastMessage">Copié dans le presse-papiers !</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
